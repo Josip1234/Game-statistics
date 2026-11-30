@@ -11,7 +11,7 @@
             <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
                 <div class="p-6 text-gray-900">
                      @include('layouts.navigation2')
-                       <form method="post" action="" class="mt-6 space-y-6">
+                       <form method="post" action="{{ route('advanced.statistics.profile_stats.store') }}" class="mt-6 space-y-6" enctype="multipart/form-data">
                     @csrf
 
                        <div class="mb-4">
@@ -30,9 +30,7 @@
             <x-input-label for="save_game_file" :value="__('Upload save game file')" />
 
           <input type="file" name="save_game_file" value="{{ old('save_game_file') }}" class="mt-1 block w-full" id="save_game_file">
-            @error('save_game_file')
-                <p class="mt-2">{{ $message }}</p>
-            @enderror
+
 
             <x-input-error :messages="$errors->get('save_game_file')" class="mt-2" />
         </div>

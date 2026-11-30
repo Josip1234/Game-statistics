@@ -144,6 +144,7 @@ Route::middleware(['auth','forget.file.session'])->group(function () {
 
         Route::get('{game}/{profile}/{adstat}/adstatprofindex',[SaveGameAdvStatisticController::class,'home'])->name('profile_stats');
         Route::get('{game}/{sequel}/{profile}/{adstat}/adstatprofindexseq',[SaveGameAdvStatisticController::class,'seqHome'])->name('profile_stats_seq');
+        Route::post('/store',[SaveGameAdvStatisticController::class,'store'])->name('profile_stats.store');
 
 
   });

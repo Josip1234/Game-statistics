@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\AStat;
 use App\Models\Game;
+use App\Models\GameStatistic;
 use App\Models\Profile;
 use App\Models\Sequel;
 use App\Models\Statistics;
@@ -31,6 +32,27 @@ class SaveGameAdvStatisticController extends Controller
             "advancedStatToMap"=>$adstat
         ]);
     }
+      public function store(Request $request){
+             $folderName=auth()->guard()->user()->id;
+            $validated=$request->validate([
+                'profile_id'=>'required|numeric|min:1',
+                'save_game_file'=>'required|file|mimes:zip',
+                'ad_stat_id'=>'required|numeric|min:1'
+            ]);
+            $filePath="";
+            if($request->hasFile('save_game_file')){
+                $file=$request->file('save_game_file');
+                $fileName=$file->getClientOriginalName();
+                $file->move(public_path('uploads/'.$folderName),$fileName);
+                $filePath='uploads/'.$folderName.'/'.$fileName;
+            }
+            GameStatistic::create([
+                'profile_id'=>$request->profile_id,
+                'ad_stat_id'=>$request->ad_stat_id,
+                'save_game_file'=>$filePath
+            ]);
+            return redirect()->route('profile.game.homepage')->with('status','Profile and advanced statistics successfully mapped.');
+        }
       //sequel
       public function seqHome(Game $game,Sequel $sequel,Profile $profile,AStat $adstat){
        // dd($adstat);
