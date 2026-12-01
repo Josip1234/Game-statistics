@@ -5,14 +5,14 @@
         <!-- Name -->
         <div>
             <x-input-label for="name" :value="__('Name')" />
-            <x-text-input id="name" class="block mt-1 w-full" type="text" name="name" :value="old('name')" required autofocus autocomplete="name" />
+            <x-text-input id="name" class="block mt-1 w-full" type="text" name="name" :value="old('name')"  />
             <x-input-error :messages="$errors->get('name')" class="mt-2" />
         </div>
 
         <!-- Email Address -->
         <div class="mt-4">
             <x-input-label for="email" :value="__('Email')" />
-            <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autocomplete="username" />
+            <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" />
             <x-input-error :messages="$errors->get('email')" class="mt-2" />
         </div>
 
@@ -20,23 +20,20 @@
                <div>
             <label for="dbirth">Date of birth</label>
             <input type="date" name="dbirth" id="dbirth" class="mt-1 block w-full" value="{{ old('dbirth') }}">
-            @error('dbirth')
-                <p class="mt-2">{{ $message }}</p>
-            @enderror
+           <x-input-error :messages="$errors->get('dbirth')" class="mt-2" />
+
         </div>
         <div>
             <label for="nickname">Nickname</label>
             <input type="text" name="nickname" id="nickname" class="mt-1 block w-full" value="{{ old('nickname') }}">
-            @error('nickname')
-                <p class="mt-2">{{ $message }}</p>
-            @enderror
+                <x-input-error :messages="$errors->get('nickname')" class="mt-2" />
+
         </div>
         <div>
+
             <label for="profilePicture">Profile picture</label>
             <input type="file" name="profilePicture" value="{{ old('profilePicture') }}" class="mt-1 block w-full" id="profilePicture">
-            @error('profilePicture')
-                <p class="mt-2">{{ $message }}</p>
-            @enderror
+              <x-input-error :messages="$errors->get('profilePicture')" class="mt-2" />
         </div>
 
 
@@ -47,7 +44,8 @@
             <x-text-input id="password" class="block mt-1 w-full"
                             type="password"
                             name="password"
-                            required autocomplete="new-password" />
+                            value="{{ old('password') }}"
+                         />
 
             <x-input-error :messages="$errors->get('password')" class="mt-2" />
         </div>
@@ -58,7 +56,7 @@
 
             <x-text-input id="password_confirmation" class="block mt-1 w-full"
                             type="password"
-                            name="password_confirmation" required autocomplete="new-password" />
+                            name="password_confirmation"  value="{{ old('password_confirmation') }}" />
 
             <x-input-error :messages="$errors->get('password_confirmation')" class="mt-2" />
         </div>

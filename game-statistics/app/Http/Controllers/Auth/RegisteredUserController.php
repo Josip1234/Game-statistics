@@ -30,7 +30,8 @@ class RegisteredUserController extends Controller
      */
     public function store(Request $request): RedirectResponse
     {
-     
+        $nextId=User::max('id')+1;
+        $folderName= $nextId;
         $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:'.User::class],
@@ -39,15 +40,15 @@ class RegisteredUserController extends Controller
             'nickname'=>['required','max:69','min:3','string'],
             'profilePicture'=>['required','file','mimes:jpg,png,webp,gif,svg,jpeg,tiff,arw,cr2,raw,rw2'],
         ]);
-    
+
            $picturePath=null;
         if($request->hasFile('profilePicture')){
             $file=$request->file('profilePicture');
             $pictureName=$file->getClientOriginalName();
-            $file->move(public_path('uploads'),$pictureName);
-            $picturePath='uploads/'.$pictureName;
+            $file->move(public_path('uploads/'.$folderName),$pictureName);
+            $picturePath='uploads/'.$folderName.'/'.$pictureName;
         }
-        
+
         $user = User::create([
             'name' => $request->name,
             'email' => $request->email,
@@ -55,7 +56,7 @@ class RegisteredUserController extends Controller
             'dbirth'=>$request->dbirth,
             'nickname'=>$request->nickname,
             'profilePicture'=>$picturePath,
-            'userType'=>0 
+            'userType'=>0
         ]);
 
         event(new Registered($user));
