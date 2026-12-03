@@ -65,7 +65,7 @@
         <div>
             <label for="profilePicture">Profile picture</label>
             @if(!empty($user->profilePicture))
-             @if(env("APP_ENV")==="local")
+             @if(env("APP_ENV")==="local" || env("APP_ENV")==="test")
             <img src="{{ old('profilePicture',$user->profilePicture) }}" alt="profile_picture" class="mt-1 block w-full">
              @else
             <img src="/public/{{ old('profilePicture',$user->profilePicture) }}" alt="profile_picture" class="mt-1 block w-full">

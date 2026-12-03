@@ -26,12 +26,14 @@ class ProfileController extends Controller
      */
     public function update(ProfileUpdateRequest $request): RedirectResponse
     {
+          $folderName=auth()->guard()->user()->id;
         $picturePath=null;
         if($request->hasFile('profilePicture')){
             $file=$request->file('profilePicture');
             $pictureName=$file->getClientOriginalName();
-            $file->move(public_path('uploads'),$pictureName);
-            $picturePath='uploads/'.$pictureName;
+            $file->move(public_path('uploads/'.$folderName),$pictureName);
+            $picturePath='uploads/'.$folderName.'/'.$pictureName;
+
         }
         $request->user()->fill($request->validated());
 

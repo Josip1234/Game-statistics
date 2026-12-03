@@ -11,7 +11,7 @@
                         </a>
 
                     @else
-                       @if(env("APP_ENV")==="local")
+                       @if(env("APP_ENV")==="local" || env("APP_ENV")==="test")
                         <img src="{{ asset(auth()->user()->profilePicture) }}" alt="profile_picture{{ auth()->user()->email }}"
                         class="w-auto h-full object-contain object-top">
 

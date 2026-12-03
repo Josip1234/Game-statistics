@@ -37,12 +37,13 @@ class AdStatisticsController extends Controller
     //when we got json, we need original json data content (just for test)
     //need to validate key val data in case empty values can be passed this is next step in development
     public function gsave_to_json(Request $request, GameService $gameService, Game $game, Statistics $statistics){
+             $folderName=auth()->guard()->user()->id;
                $arrayData=array();
             $extension='.json';
                $name=str_replace([":"," ","."],"",$game->name);
 
             $file_name=uniqid($name.'_').$extension;
-            $file_url='uploads/'.$file_name;
+            $file_url='uploads/'.$folderName.'/'.$file_name;
 
              foreach ($request->input() as $key => $value) {
                 if($key==="_token") continue;
@@ -59,11 +60,12 @@ class AdStatisticsController extends Controller
     }
     //before generating new statistic file url will be generated only if there is key values added
      public function ssave_to_json(Request $request, GameService $gameService, Sequel $sequel, Statistics $statistics){
+               $folderName=auth()->guard()->user()->id;
             $arrayData=array();
             $extension='.json';
             $name=str_replace([":"," ","."],"",$sequel->name);
             $file_name=uniqid($name.'_').$extension;
-             $file_url='uploads/'.$file_name;
+             $file_url='uploads/'.$folderName.'/'.$file_name;
 
 
             foreach ($request->input() as $key => $value) {
@@ -150,6 +152,7 @@ class AdStatisticsController extends Controller
     }
 
     public function editAdvancedStatisticData(GameService $gameService,Statistics $statistics,Request $request){
+
         $file=$request->session()->get('file_url');
         //session forget we will use when data is updated
         //$request->session()->forget('file_url');

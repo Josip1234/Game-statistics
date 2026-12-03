@@ -40,7 +40,7 @@
                                             @if ($u->profilePicture == null || $u->profilePicture == '')
                                                 {{ __('No profile picture') }}
                                             @else
-                                                 @if(env("APP_ENV")==="local")
+                                                 @if(env("APP_ENV")==="local" || env("APP_ENV")==="test")
                                                 <img src="/{{ $u->profilePicture }}"
                                                     alt="profile_picture{{ $u->email }}"
                                                     class="w-full h-48 object-cover object-center">

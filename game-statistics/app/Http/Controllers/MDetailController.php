@@ -13,7 +13,7 @@ class MDetailController extends Controller
         if($request->session()->get("redirect")==="true"){
                     $request->session()->forget(['original_file_name','redirect']);
         }
-       
+
         $mdetail=MDetail::with('modifications')->where('mod_id','=',$modification->id)->orderBy('id')->paginate('5');
          $page=$request->input("page");
                  $idToShow=($request->input("page")==1 || !($request->input("page")))?0:(5*$page)-5;
@@ -30,29 +30,29 @@ class MDetailController extends Controller
         ]);
     }
     public function store(Modification $modification, Request $request){
-        
-         
+
+            $folderName=auth()->guard()->user()->id;
         $request->validate([
                 "description"=>['required','min:10','max:255'],
                 "file_url"=>['nullable','file'],
                 "mod_id"=>['required','numeric'],
-         ]); 
-        
-         
+         ]);
+
+
               $filePath=null;
               $fileName="";
         if($request->hasFile('file_url')){
             $file=$request->file('file_url');
-          
-            $fileName=$file->getClientOriginalName();
-            $file->move(public_path('uploads'),$fileName);
-            $filePath='uploads/'.$fileName; 
-          
-        } ; 
 
-         $request->session()->put("original_file_name",$fileName); 
+            $fileName=$file->getClientOriginalName();
+            $file->move(public_path('uploads/'.$folderName),$fileName);
+            $filePath='uploads/'.$folderName.'/'.$fileName;
+
+        } ;
+
+         $request->session()->put("original_file_name",$fileName);
          $request->session()->put("redirect","true");
-           
+
          MDetail::create([
              "description"=>$request->description,
              "file_url"=>$filePath,
@@ -69,6 +69,7 @@ class MDetailController extends Controller
     }
 
         public function update(Modification $modification, MDetail $mdetail,Request $request){
+              $folderName=auth()->guard()->user()->id;
             if($request->file('file_url')===null){
                  $request->validate([
                 "description"=>['required','min:10','max:255'],
@@ -88,8 +89,8 @@ class MDetailController extends Controller
         if($request->hasFile('file_url')){
             $file=$request->file('file_url');
             $fileName=$file->getClientOriginalName();
-            $file->move(public_path('uploads'),$fileName);
-            $filePath='uploads/'.$fileName;
+            $file->move(public_path('uploads/'. $folderName),$fileName);
+            $filePath='uploads/'. $folderName.'/'.$fileName;
         } ;
 
          $mdetail->update([
@@ -98,7 +99,7 @@ class MDetailController extends Controller
              "mod_id"=>$request->mod_id,
          ]);
             }
-        
+
          return redirect()->route('modification.details.index',$modification)->with('status','Successfully updated modification detail');
     }
 
