@@ -119,6 +119,32 @@
             <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                 {{ __('Dashboard') }}
             </x-responsive-nav-link>
+                  <x-responsive-nav-link :href="route('homepage')" :active="request()->routeIs('homepage')">
+                        {{ __('Homepage') }}
+                    </x-responsive-nav-link>
+                    <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
+                        {{ __('Dashboard') }}
+                    </x-responsive-nav-link>
+
+                     @if (auth()->user()->userType == 1)
+                    <x-responsive-nav-link :href="route('admin.users.index')" :active="request()->routeIs('admin.users.index')">
+                        {{ __('User Management') }}
+                    </x-responsive-nav-link>
+                    @endif
+                    <x-responsive-nav-link :href="route('profile.game.homepage')" :active="request()->routeIs('profile.game.homepage')">
+                        {{ __('Gaming homepage') }}
+                    </x-responsive-nav-link>
+                     @if (auth()->user()->userType == 1)
+                             <x-responsive-nav-link :href="route('game.genre.genGmIndex')" :active="request()->routeIs('game.genre.genGmIndex')">
+                        {{ __('Game genre homepage') }}
+                    </x-responsive-nav-link>
+
+                    <x-responsive-nav-link :href="route('game.platform.index')" :active="request()->routeIs('game.platform.index')">
+                        {{ __('Game platform index') }}
+                    </x-responsive-nav-link>
+                    @endif
+
+
         </div>
 
         <!-- Responsive Settings Options -->
