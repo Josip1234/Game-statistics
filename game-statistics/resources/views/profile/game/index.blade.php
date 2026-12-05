@@ -14,6 +14,11 @@
                      <div class="mb-4 rounder-md bg-green-50 p-4 text-sm text-green-700">
                             {{ session('status') }}
                      </div>
+                     @elseif(session("error"))
+                     <div class="mb-4 rounder-md bg-red-50 p-4 text-sm text-red-700">
+                            {{ session('error') }}
+                     </div>
+                     @else
                      @endif
                       <div class="overflow-x-auto">
                 <table class="min-w-full border">

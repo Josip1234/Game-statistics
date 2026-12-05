@@ -2,6 +2,7 @@
 
 use App\Http\Middleware\CheckAdmin;
 use App\Http\Middleware\CheckDatabaseConnection;
+use App\Http\Middleware\CheckGenresPlatformsNullValues;
 use App\Http\Middleware\CheckNumberOfAdmins;
 use App\Http\Middleware\CheckStoredValuesGameGEnre;
 use App\Http\Middleware\CleanupGameGenreTable;
@@ -30,6 +31,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'admin'=>CheckAdmin::class,
             'numberOfAdmins'=>CheckNumberOfAdmins::class,
             'redirectUsers'=>RedirectRegularUsersForGenresAndPlatforms::class,
+            'check.game.platforms.list.values'=>CheckGenresPlatformsNullValues::class,
         ]);
         $middleware->append(CheckDatabaseConnection::class);
     })
