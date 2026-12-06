@@ -55,4 +55,8 @@ class User extends Authenticatable
     public function games(){
         $this->hasMany(Game::class,"user_id");
     }
+    //one user can have exatly one generated number
+   public function random_numbers(){
+    return $this->hasOne(RandomFolderNumber::class,"user_assigned");
+   }
 }
