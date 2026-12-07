@@ -59,4 +59,10 @@ class User extends Authenticatable
    public function random_numbers(){
     return $this->hasOne(RandomFolderNumber::class,"user_assigned");
    }
+   public function receiver(){
+    return $this->hasMany(Inbox::class,"reciever");
+   }
+   public function sender(){
+    return $this->hasMany(Inbox::class,"sender");
+   }
 }

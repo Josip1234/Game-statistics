@@ -6,6 +6,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\GameController;
 use App\Http\Controllers\GameProfileController;
 use App\Http\Controllers\GenreController;
+use App\Http\Controllers\InboxController;
 use App\Http\Controllers\MDetailController;
 use App\Http\Controllers\ModificationController;
 use App\Http\Controllers\PlatformController;
@@ -154,6 +155,11 @@ Route::middleware(['auth','forget.file.session'])->group(function () {
         Route::put('admin/users/{user}','update')->name('update')->middleware('numberOfAdmins');
         Route::delete('admin/users/{user}','delete')->name('delete');
   });
+
+  Route::prefix("profile_inbox")->name('profile.inbox.')->controller(InboxController::class)->middleware('auth')->group(function(){
+        Route::get('profile/inbox','home')->name('inbox');
+  });
+
 
 });
 
