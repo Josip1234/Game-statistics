@@ -50,10 +50,10 @@
                                     {{ $inb->senders->email }}
                                 </td>
                                 <td class="border px-3 py-2">
-                                    {{ $inb->message_recieved?->format('d.m.Y H:i:s') }}
+                                    {{ $inb->message_received?->format('d.m.Y H:i:s') }}
                                 </td>
                                 <td class="border px-3 py-2">
-                                    <a href="{{ $inb->id }}">View message</a>
+                                    <a href="{{ route('profile.inbox.showMessage',$inb) }}" class="text-blue-600">View message</a>
                                 </td>
                             </tr>
                         @endforeach

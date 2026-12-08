@@ -158,6 +158,7 @@ Route::middleware(['auth','forget.file.session'])->group(function () {
 
   Route::prefix("profile_inbox")->name('profile.inbox.')->controller(InboxController::class)->middleware('auth')->group(function(){
         Route::get('profile/inbox','home')->name('inbox');
+        Route::get('profile/message/{inbox}','viewMessage')->name('showMessage');
   });
 
 

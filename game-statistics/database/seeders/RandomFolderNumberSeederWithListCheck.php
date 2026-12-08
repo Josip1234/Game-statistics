@@ -2,11 +2,13 @@
 
 namespace Database\Seeders;
 
+use App\Models\Inbox;
 use App\Models\RandomFolderNumber;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Faker\Factory as Faker;
+use Illuminate\Support\Facades\Auth;
 
 class RandomFolderNumberSeederWithListCheck extends Seeder
 {
@@ -30,11 +32,34 @@ class RandomFolderNumberSeederWithListCheck extends Seeder
              $numberOfInsertElements=count($user_ids);
             $faker=Faker::create();
             foreach ($user_ids as $value) {
+                 $random=$faker->unique()->numberBetween(1);
+                 $user_assigned=$value['id'];
                  RandomFolderNumber::create([
-                    "random_number"=>$faker->unique()->numberBetween(1),
+                    "random_number"=>$random,
                     "mark_of_assignment"=>'u',
-                    "user_assigned"=>$value['id']
+                    "user_assigned"=>$user_assigned
                    ]);
+                   //only admins can start db seeders so we should get data from auth user
+                   //we can get data from auth only in web application! need to remember that
+                   //admin is 1 so we need random admin users as sender
+                   if($numberOfInsertElements<11){
+                         Inbox::create([
+                        "subject"=>"Genrated random folder number",
+                         "message"=> "To update your folder name, go to this url:<br>"."<a  href='".env("APP_URL")."/settings.php?number=".$random."' class='text-blue-700'>".$random."</a>",
+                        "sender"=>1,
+                        "receiver"=>$user_assigned,
+                        "message_sent"=>now(),
+                   ]);
+                   }else{
+                         Inbox::create([
+                        "subject"=>"Genrated random folder number",
+                         "message"=> "To update your folder name, go to this url:<br>"."<a  href='".env("APP_URL")."/settings.php?number=".$random."' class='text-blue-700'>".$random."</a>",
+                        "sender"=>$faker->randomElement([1,9,16,17,21,22,24,28,30,31,33]),
+                        "receiver"=>$user_assigned,
+                        "message_sent"=>now(),
+                   ]);
+                   }
+
             }
 
 
@@ -95,7 +120,23 @@ class RandomFolderNumberSeederWithListCheck extends Seeder
                     "user_assigned"=>$user_assigned
                    ]);
                 }
-
+                      if($numberOfInsertElements<11){
+                         Inbox::create([
+                        "subject"=>"Genrated random folder number",
+                         "message"=> "To update your folder name, go to this url:<br>"."<a  href='".env("APP_URL")."/settings.php?number=".$randomNumber."' class='text-blue-700'>".$randomNumber."</a>",
+                        "sender"=>1,
+                        "receiver"=>$user_assigned,
+                        "message_sent"=>now(),
+                   ]);
+                      }else{
+                        Inbox::create([
+                         "subject"=>"Genrated random folder number",
+                         "message"=> "To update your folder name, go to this url:<br>"."<a  href='".env("APP_URL")."/settings.php?number=".$randomNumber."' class='text-blue-700'>".$randomNumber."</a>",
+                         "sender"=>$faker->randomElement([1,9,16,17,21,22,24,28,30,31,33]),
+                        "receiver"=>$user_assigned,
+                         "message_sent"=>now(),
+                ]);
+                      }
 
 
             }

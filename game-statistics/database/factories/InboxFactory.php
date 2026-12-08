@@ -23,7 +23,7 @@ class InboxFactory extends Factory
             "sender"=>fake()->numberBetween(1,140),
             "receiver"=>fake()->numberBetween(1,140),
             "message_sent"=>fake()->dateTime(),
-            "message_recieved"=>fake()->dateTime()
+            "message_received"=>fake()->dateTime()
         ];
     }
 }

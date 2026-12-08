@@ -18,7 +18,8 @@ return new class extends Migration
             $table->foreignId("sender")->constrained("users");
             $table->foreignId("receiver")->constrained("users");
             $table->dateTime("message_sent");
-            $table->dateTime("message_recieved");
+            //date of message received s
+            $table->dateTime("message_received")->nullable();
             $table->timestamps();
         });
     }

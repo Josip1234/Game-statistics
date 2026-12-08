@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Casts\AsHtmlString;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Notifications\Notifiable;
@@ -17,15 +18,14 @@ class Inbox extends Model
         "sender",
         "receiver",
         "message_sent",
-        "message_recieved"
+        "message_received"
     ];
     public function senders(){
-        return $this->belongsTo(User::class,"id");
+        return $this->belongsTo(User::class,'sender','id');
     }
-    public function receivers(){
-        return $this->belongsTo(User::class,"id");
-    }
+
     protected $casts = [
-        "message_recieved"=>'datetime'
+        "message_recieved"=>'datetime',
+        "message"=>AsHtmlString::class,
     ];
 }
