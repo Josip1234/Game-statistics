@@ -163,7 +163,7 @@ Route::middleware(['auth','forget.file.session'])->group(function () {
         Route::post('profile/message/{inb}/sendMessage','sendMessage')->name('send');
         Route::delete('profile/message/{inb}/deleteMessage','deleteEmail')->name('deleteMessage');
         Route::get('profile/inbox/message/newMessage','newEmail')->name('newMessage');
-        Route::post('profile/inbox/message/newMessage','storeEmail')->name('storeEmail');
+        Route::post('profile/inbox/message/newMsg','storeEmail')->name('storeEmail');
 
   });
 
