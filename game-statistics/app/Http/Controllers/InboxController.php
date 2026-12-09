@@ -12,7 +12,7 @@ class InboxController extends Controller
     public function home(Request $request){
         $loggedInUser=(int)Auth::user()->id;
         //list all emails for logged in user
-        $inbox=Inbox::with('senders')->where('receiver','=', $loggedInUser)->orderBy('id')->paginate(5);
+        $inbox=Inbox::with(['senders','receivers'])->where('receiver','=', $loggedInUser)->orderBy('id')->paginate(5);
 
         return view('profile.inbox.index',[
             'inbox'=>$inbox
@@ -22,5 +22,41 @@ class InboxController extends Controller
         return view('profile.inbox.messages.view',[
             'inb'=>$inbox
         ]);
+    }
+    public function reply(Inbox $inbox){
+
+        return view('profile.inbox.messages.reply',[
+            'inb'=>$inbox
+        ]);
+    }
+    public function sendMessage(Request $request, Inbox $inb){
+
+         $validated=$request->validate([
+            "subject"=>'required|min:1|max:255',
+            "message"=>'required|min:2|max:255',
+            "sender"=>'required|numeric|min:1',
+            "receiver"=>'required|numeric|min:1',
+        ]);
+
+        //update message sent with new date
+        $inb->message_sent=$inb->updateDate();
+        //update message value
+        $inb->message=$request->input('message');
+        //update sender
+        $inb->sender=$request->input('sender');
+        //update reciever
+        $inb->receiver=$request->input('receiver');
+         //update message received with new date
+        $inb->message_received=$inb->updateDate();
+
+        Inbox::create([
+            "subject"=>$inb->subject,
+            "message"=>$inb->message,
+            "sender"=>$inb->sender,
+            "receiver"=>$inb->receiver,
+            "message_sent"=>$inb->message_sent,
+            "message_received"=>$inb->message_received
+        ]);
+        return redirect()->route('profile.inbox.inbox')->with('status','Message successfully replied.');
     }
 }

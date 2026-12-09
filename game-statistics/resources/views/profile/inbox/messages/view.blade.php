@@ -6,6 +6,10 @@
             {{ __('Subject:') }}
             <br>
             {{ $inb->subject }}
+            <br>
+            {{ __('Sender:') }}
+             <br>
+             {{ $inb->senders->name }}
         </h2>
     </x-slot>
 
@@ -15,6 +19,9 @@
                 <div class="p-6 text-gray-900">
                    <p>
                     {{ $inb->message }}
+                   </p>
+                   <p>
+                    <a href="{{ route('profile.inbox.reply',$inb) }}">Reply</a>
                    </p>
                 </div>
 
