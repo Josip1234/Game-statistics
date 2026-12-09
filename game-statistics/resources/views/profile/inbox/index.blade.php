@@ -54,6 +54,16 @@
                                 </td>
                                 <td class="border px-3 py-2">
                                     <a href="{{ route('profile.inbox.showMessage',$inb) }}" class="text-blue-600">View message</a>
+                                            <form method="POST"
+                                                      action="{{ route('profile.inbox.deleteMessage', $inb) }}"
+                                                      style="display: inline"
+                                                      onsubmit="return confirm('Do you want to delete this message?');">
+                                                    @csrf
+                                                    @method('DELETE')
+                                                    <button type="submit" class="text-red-600 hover:underline">
+                                                        <i class="bi bi-trash icon-delete"></i>
+                                                    </button>
+                                                </form>
                                 </td>
                             </tr>
                         @endforeach

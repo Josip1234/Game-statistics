@@ -161,6 +161,7 @@ Route::middleware(['auth','forget.file.session'])->group(function () {
         Route::get('profile/message/{inbox}','viewMessage')->name('showMessage');
         Route::get('profile/message/{inbox}/reply','reply')->name('reply');
         Route::post('profile/message/{inb}/sendMessage','sendMessage')->name('send');
+        Route::delete('profile/message/{inb}/deleteMessage','deleteEmail')->name('deleteMessage');
   });
 
 

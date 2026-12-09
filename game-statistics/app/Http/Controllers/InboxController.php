@@ -59,4 +59,8 @@ class InboxController extends Controller
         ]);
         return redirect()->route('profile.inbox.inbox')->with('status','Message successfully replied.');
     }
+    public function deleteEmail(Inbox $inb){
+        $inb->delete();
+        return redirect()->route('profile.inbox.inbox')->with('status','Message successfully deleted.');
+    }
 }
