@@ -192,6 +192,19 @@
                   <x-nav-link :href="route( 'admin.users.index')">
                         {{ __('Return to user management') }}
                     </x-nav-link>
+                 @elseif(request()->routeIs('profile.inbox.inbox'))
+                    <x-nav-link :href="route( 'homepage')">
+                        {{ __('Homepage') }}
+                    </x-nav-link>
+                    <x-nav-link :href="route( 'dashboard')">
+                        {{ __('Dashboard') }}
+                    </x-nav-link>
+                       <x-nav-link :href="route( 'profile.update')">
+                        {{ __('Profile') }}
+                    </x-nav-link>
+                     <x-nav-link :href="route( 'profile.inbox.newMessage')">
+                        {{ __('New message') }}
+                    </x-nav-link>
                  @else
                        <x-nav-link :href="route( 'profile.game.homepage' )" :active="request()->routeIs('profile.game.homepage')">
                         {{ __('Back to gaming homepage') }}

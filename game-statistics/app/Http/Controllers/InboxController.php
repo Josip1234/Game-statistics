@@ -63,4 +63,24 @@ class InboxController extends Controller
         $inb->delete();
         return redirect()->route('profile.inbox.inbox')->with('status','Message successfully deleted.');
     }
+    public function newEmail(){
+
+        $receivers=User::orderBy('id')->get();
+        return view('profile.inbox.messages.new',[
+            'rec'=>$receivers
+        ]);
+    }
+    public function storeEmail(Request $request){
+        $validated=$request->validate([
+             "subject"=>'required|min:1|max:255',
+            "message"=>'required|min:2|max:255',
+            "sender"=>'required|numeric|min:1',
+            "receiver"=>'required|numeric|min:1',
+            "message_sent"=>'required|date',
+            "message_received"=>'required|date'
+        ]);
+        Inbox::create($validated);
+        return redirect()->route('profile.inbox.inbox')->with('status',"Email successfully sent.");
+
+    }
 }
