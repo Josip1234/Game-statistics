@@ -14,6 +14,7 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\SaveGameAdvStatisticController;
 use App\Http\Controllers\SequelController;
 use App\Http\Controllers\SequelProfileController;
+use App\Http\Controllers\SettingsController;
 use App\Http\Controllers\StatisticsController;
 use App\Models\Modification;
 use App\Services\GameService;
@@ -167,6 +168,9 @@ Route::middleware(['auth','forget.file.session'])->group(function () {
 
   });
 
+Route::prefix("profile_settings")->name('profile.settings.')->controller(SettingsController::class)->middleware('auth')->group(function(){
+       Route::get('/settings','settings')->name('settings');
+  });
 
 });
 

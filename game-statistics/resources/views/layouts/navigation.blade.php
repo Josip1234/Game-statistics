@@ -85,6 +85,9 @@
                         <x-dropdown-link :href="route('profile.inbox.inbox')">
                             {{ __('Inbox') }}
                         </x-dropdown-link>
+                         <x-dropdown-link :href="route('profile.settings.settings')">
+                            {{ __('Settings') }}
+                        </x-dropdown-link>
                         <!-- Authentication -->
                         <form method="POST" action="{{ route('logout') }}">
                             @csrf
@@ -161,6 +164,10 @@
 
                   <x-responsive-nav-link :href="route('profile.inbox.inbox')">
                             {{ __('Inbox') }}
+                </x-responsive-nav-link>
+
+                 <x-responsive-nav-link :href="route('profile.settings.settings')">
+                            {{ __('Settings') }}
                 </x-responsive-nav-link>
 
                 <!-- Authentication -->
