@@ -66,6 +66,6 @@ class User extends Authenticatable
     return $this->hasMany(Inbox::class,"sender");
    }
    public function settings(){
-    return $this->hasOne(Settings::class,"user_of_setting");
+    return $this->hasOne(Settings::class,"user_of_setting","id");
    }
 }

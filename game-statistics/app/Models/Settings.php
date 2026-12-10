@@ -20,6 +20,14 @@ class Settings extends Model
         "confirm_file_upload_folder"
     ];
     public function users(){
-        return $this->belongsTo(User::class);
+        return $this->belongsTo(User::class,"user_of_setting","id");
     }
+    protected $casts = [
+        "user_of_setting"=>'string',
+        "default_picture_upload_folder"=>'string',
+        "new_picture_upload_folder"=>'string',
+        "default_file_upload_folder"=>'string',
+        "confirm_picture_folder_update"=>'integer',
+        "confirm_file_upload_folder"=>'integer'
+    ];
 }
