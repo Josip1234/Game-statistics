@@ -23,7 +23,7 @@ class Settings extends Model
         return $this->belongsTo(User::class,"user_of_setting","id");
     }
     protected $casts = [
-        "user_of_setting"=>'string',
+        "user_of_setting"=>'integer',
         "default_picture_upload_folder"=>'string',
         "new_picture_upload_folder"=>'string',
         "default_file_upload_folder"=>'string',

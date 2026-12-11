@@ -13,9 +13,15 @@
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
             <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
                 <div class="p-6 text-gray-900">
+                       @if(session("status"))
+                     <div class="mb-4 rounder-md bg-green-50 p-4 text-sm text-green-700">
+                            {{ session('status') }}
+                     </div>
+                     @endif
 
-                    <form action="" method="post" class="mt-6 space-y-6">
+                    <form method="post" action="{{ route('profile.settings.updateFolders',$set) }}"  class="mt-6 space-y-6">
                         @csrf
+                        @method('put')
                         <div>
 
                             <x-input-label for="default_picture_upload_folder" :value="__('Default picture upload folder')" />
