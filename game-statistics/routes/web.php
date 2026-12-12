@@ -171,6 +171,8 @@ Route::middleware(['auth','forget.file.session'])->group(function () {
 Route::prefix("profile_settings")->name('profile.settings.')->controller(SettingsController::class)->middleware('auth')->group(function(){
        Route::get('/settings','settings')->name('settings');
        Route::put('/updateSetting/{setting}','updateFolder')->name('updateFolders');
+       //settings with random folder name this will be send through
+       Route::get('{folder}/settings','folderSetting')->name('folderSetting');
   });
 
 });

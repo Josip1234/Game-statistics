@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Inbox;
+use App\Models\RandomFolderNumber;
 use App\Models\Settings;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -21,7 +22,7 @@ class SettingsController extends Controller
         ]);
     }
     public function updateFolder(Request $request, Settings $setting){
-        
+
            $loggedInUser=(int)Auth::user()->id;
            $admin=env("MAIN_ADMIN_ID");
 
@@ -54,7 +55,7 @@ class SettingsController extends Controller
             $validated["default_file_upload_folder"]=$validated["new_file_upload_folder"];
             $validated["new_file_upload_folder"]=null;
         }
-        //values for confirming picture folder update and file upload folder update will be changed when folder in public or private storage has been changed. 
+        //values for confirming picture folder update and file upload folder update will be changed when folder in public or private storage has been changed.
         //this will be implemented later on.
         if($msg!=""){
         //message is being send only if folders has been changed.
@@ -71,7 +72,21 @@ class SettingsController extends Controller
         }
         //note: message recieved should be maybe updated when user sees message. This will also  be implemented later.
         $setting->update($validated);
-    
+
         return redirect()->route('profile.settings.settings')->with('status','Successfully updated setting information.');
+    }
+    public function folderSetting(RandomFolderNumber $folder){
+
+           //get id from logged in user
+        $loggedInUser=(int)Auth::user()->id;
+        //get list of user settings
+        $userSettings=Settings::where('user_of_setting','=',$loggedInUser)->get();
+        //folder number is in url need to extract that number
+
+        return view('profile.settings.settings',[
+            'folderNumber'=>$folder,
+        //we can have first value because only one user can have 1 setting in table settings
+            'set'=>$userSettings[0]
+        ]);
     }
 }
