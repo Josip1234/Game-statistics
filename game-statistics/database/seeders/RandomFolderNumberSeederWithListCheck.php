@@ -15,6 +15,7 @@ class RandomFolderNumberSeederWithListCheck extends Seeder
     /**
      * Run the database seeds.
      * //seeder without factory with check id-s
+     * ovaj seeder koristiti
      */
     public function run(): void
     {

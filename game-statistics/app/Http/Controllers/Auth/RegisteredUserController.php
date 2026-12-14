@@ -3,6 +3,8 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Models\Inbox;
+use App\Models\RandomFolderNumber;
 use App\Models\User;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Http\RedirectResponse;
@@ -12,6 +14,8 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rules;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
+use Faker\Factory as Faker;
+
 
 class RegisteredUserController extends Controller
 {
@@ -58,6 +62,17 @@ class RegisteredUserController extends Controller
             'profilePicture'=>$picturePath,
             'userType'=>0
         ]);
+
+        //random folder number generation for newly registered users
+          //app url env
+       $app_url=env("APP_URL");
+       //app urls if it is localhost cannot be processed
+       if($app_url==="http://localhost"){
+        $app_url="http://127.0.0.1:8000";
+       }
+       $prefix="profile_settings/";
+
+
 
         event(new Registered($user));
 
