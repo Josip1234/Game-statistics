@@ -15,8 +15,8 @@ return new class extends Migration
             $table->id();
             $table->string("subject");
             $table->text("message");
-            $table->foreignId("sender")->constrained("users");
-            $table->foreignId("receiver")->constrained("users");
+            $table->foreignId("sender")->constrained("users")->cascadeOnDelete()->cascadeOnUpdate();
+            $table->foreignId("receiver")->constrained("users")->cascadeOnDelete()->cascadeOnUpdate();
             $table->dateTime("message_sent");
             //date of message received s
             $table->dateTime("message_received")->nullable();

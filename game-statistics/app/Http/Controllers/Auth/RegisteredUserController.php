@@ -6,6 +6,8 @@ use App\Http\Controllers\Controller;
 use App\Models\Inbox;
 use App\Models\RandomFolderNumber;
 use App\Models\User;
+use App\Services\GameService;
+use App\Services\RandomFolderGeneratorService;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -72,6 +74,8 @@ class RegisteredUserController extends Controller
        }
        $prefix="profile_settings/";
 
+       $gameServce=new RandomFolderGeneratorService($app_url,$prefix,[],[]);
+       $gameServce->generateRandomFolderWithinRegistration($user);
 
 
         event(new Registered($user));

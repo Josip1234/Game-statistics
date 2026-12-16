@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->bigInteger("random_number")->unique();
             $table->char("mark_of_assignment",1);
-            $table->foreignId("user_assigned")->unique()->constrained("users");
+            $table->foreignId("user_assigned")->unique()->constrained("users")->cascadeOnDelete()->cascadeOnUpdate();
             $table->timestamps();
         });
     }

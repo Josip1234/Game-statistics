@@ -1,7 +1,9 @@
 <?php
 namespace App\Services;
 
+use App\Models\Inbox;
 use App\Models\RandomFolderNumber;
+use App\Models\Settings;
 use App\Models\User;
 use Faker\Factory as Faker;
 use Illuminate\Database\Eloquent\Casts\AsCollection;
@@ -240,6 +242,74 @@ class RandomFolderGeneratorService{
     }
     return [$folders,$msgs];
 
+  }
+
+  //this function will generate random folder within user registration
+  //and will send message for user message
+  public function generateRandomFolderWithinRegistration(User $user){
+        $message="";
+        $folder=self::createRandomFolderData('a',$user->id,null,null);
+        //if folder already exists regenerate again
+        if(self::checkForUniqueValuesForFolders($folder)===true){
+            do{
+             $folder=self::createRandomFolderData('a',$user->id,null,null);
+
+            }while(self::checkForUniqueValuesForFolders($folder)===true);
+          //otherwise send message to user
+        }else{
+            $message=self::createMessageData("Generated random folder","You got generated random folder. Check settings.",env("MAIN_ADMIN_ID"),$user->id);
+        }
+
+        //if message is not null
+        //first insert data into settings
+        //new folder values are generated folders
+        if($message!=""){
+            //save random folder
+            RandomFolderNumber::create([
+                "random_number"=>$folder[0]["random_number"],
+                //when user choose to update folder update will be performed
+                "mark_of_assignment"=>"u",
+                "user_assigned"=>$folder[0]["user_assigned"]
+            ]);
+            //create settings for user
+            Settings::create(
+                [
+                    "user_of_setting"=>$user->id,
+                    "default_picture_upload_folder"=>"uploads/".$user->id,
+                    "new_picture_upload_folder"=>"uploads/".$folder[0]["random_number"],
+                    "default_file_upload_folder"=>"uploads/".$user->id,
+                    "new_file_upload_folder"=>"uploads/".$folder[0]["random_number"],
+                    "confirm_picture_folder_update"=>0,
+                    "confirm_file_upload_folder"=>0
+                ]
+            );
+            //send inbox message
+            //next id of inserted folder need to create url
+             $nextFolderId=RandomFolderNumber::max('id');
+            Inbox::create([
+                "subject"=>$message[0]["subject"],   
+                "message"=>"To update your folder name, go to this url:<br>"."<a  href='".$this->app_url."/".$this->prefix.$nextFolderId."/settings' class='text-blue-700'>".$folder[0]["random_number"]."</a>",
+                "sender"=>$message[0]["sender"],
+                "receiver"=>$message[0]["receiver"],
+                "message_sent"=>now(),
+            ]);
+
+        }
+
+
+  }
+
+  private function checkForUniqueValuesForFolders(mixed $generatedFolder):bool{
+
+      $alreadyExists=false;
+      $alreadyInsertedData=$this->already_inserted;
+      foreach ($alreadyInsertedData as $value) {
+         if($generatedFolder[0]["random_number"]===$value["random_number"]){
+            $alreadyExists=true;
+            break;
+         }
+      }
+      return $alreadyExists;
   }
 
 }
