@@ -19,6 +19,12 @@ class InboxController extends Controller
         ]);
     }
     public function viewMessage(Inbox $inbox){
+        //update message recieved when user clicks on view message
+        if($inbox["message_received"]==null){
+            Inbox::where("id","=",$inbox->id)->update([
+                "message_received"=>now()
+            ]);
+        }
         return view('profile.inbox.messages.view',[
             'inb'=>$inbox
         ]);
@@ -47,7 +53,8 @@ class InboxController extends Controller
         //update reciever
         $inb->receiver=$request->input('receiver');
          //update message received with new date
-        $inb->message_received=$inb->updateDate();
+        //$inb->message_received=$inb->updateDate();
+        //message received will be updated when user reads message first time
 
         Inbox::create([
             "subject"=>$inb->subject,
@@ -55,7 +62,8 @@ class InboxController extends Controller
             "sender"=>$inb->sender,
             "receiver"=>$inb->receiver,
             "message_sent"=>$inb->message_sent,
-            "message_received"=>$inb->message_received
+            //"message_received"=>$inb->message_received
+            //message received will be updated when reciver reads first time this message.
         ]);
         return redirect()->route('profile.inbox.inbox')->with('status','Message successfully replied.');
     }
@@ -77,7 +85,7 @@ class InboxController extends Controller
             "sender"=>'required|numeric|min:1',
             "receiver"=>'required|numeric|min:1',
             "message_sent"=>'required|date',
-            "message_received"=>'required|date'
+            "message_received"=>'nullable|date'
         ]);
         Inbox::create($validated);
         return redirect()->route('profile.inbox.inbox')->with('status',"Email successfully sent.");

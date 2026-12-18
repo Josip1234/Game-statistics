@@ -48,7 +48,8 @@
 
                         <input type="hidden" name="sender" value="{{ auth()->user()->id }}">
                         <input type="hidden" name="message_sent" value= "{{ \Carbon\Carbon::parse(now())->format('Y-m-d H:i:s') }}">
-                        <input type="hidden" name="message_received" value="{{ \Carbon\Carbon::parse(now())->format('Y-m-d H:i:s') }}">
+                    {{-- <input type="hidden" name="message_received" value="{{ \Carbon\Carbon::parse(now())->format('Y-m-d H:i:s') }}">
+                     we do not need message received it will be updated when user reads actuall message first time  --}}
 
 
                         <div class="flex items-center gap-4">

@@ -33,6 +33,11 @@
                 </header>
 
     <div class="py-12">
+          @if(session("error"))
+                     <div class="mb-4 rounder-md bg-red-50 p-4 text-sm text-red-700">
+                            {{ session('error') }}
+                     </div>
+          @endif
          <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
               <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
       <canvas id="myChart"></canvas>

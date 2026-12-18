@@ -26,25 +26,25 @@
 
                             <x-input-label for="default_picture_upload_folder" :value="__('Default picture upload folder')" />
                             <x-text-input id="default_picture_upload_folder" name="default_picture_upload_folder"
-                                type="text" :value="old('default_picture_upload_folder',$set->default_picture_upload_folder)" class="mt-1 block w-full" />
+                                type="text" :value="(old('default_picture_upload_folder',$set->default_picture_upload_folder)=='')?'null':old('default_picture_upload_folder',$set->default_picture_upload_folder)" class="mt-1 block w-full" />
                             <x-input-error :messages="$errors->get('default_picture_upload_folder')" class="mt-2" />
                         </div>
                         <div>
                             <x-input-label for="new_picture_upload_folder" :value="__('New picture upload folder')" />
                             <x-text-input id="new_picture_upload_folder" name="new_picture_upload_folder" type="text"
-                                :value="old('new_picture_upload_folder',$set->new_picture_upload_folder)" class="mt-1 block w-full" />
+                                :value="(old('new_picture_upload_folder',$set->new_picture_upload_folder)=='')?'null':old('new_picture_upload_folder',$set->new_picture_upload_folder)" class="mt-1 block w-full" />
                             <x-input-error :messages="$errors->get('new_picture_upload_folder')" class="mt-2" />
                         </div>
                         <div>
                             <x-input-label for="default_file_upload_folder" :value="__('Default file upload folder')" />
                             <x-text-input id="default_file_upload_folder" name="default_file_upload_folder"
-                                type="text" :value="old('default_file_upload_folder',$set->default_file_upload_folder)" class="mt-1 block w-full" />
+                                type="text" :value="(old('default_file_upload_folder',$set->default_file_upload_folder)=='')?'null':old('default_file_upload_folder',$set->default_file_upload_folder)" class="mt-1 block w-full" />
                             <x-input-error :messages="$errors->get('default_file_upload_folder')" class="mt-2" />
                         </div>
                         <div>
                             <x-input-label for="new_file_upload_folder" :value="__('New file upload folder')" />
                             <x-text-input id="new_file_upload_folder" name="new_file_upload_folder" type="text"
-                                :value="old('new_file_upload_folder',$set->new_file_upload_folder)" class="mt-1 block w-full" />
+                                :value="(old('new_file_upload_folder',$set->new_file_upload_folder)=='')?'null':old('new_file_upload_folder',$set->new_file_upload_folder)" class="mt-1 block w-full" />
                             <x-input-error :messages="$errors->get('new_file_upload_folder')" class="mt-2" />
                         </div>
 

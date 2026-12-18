@@ -50,7 +50,13 @@
                                     {{ $inb->senders->email }}
                                 </td>
                                 <td class="border px-3 py-2">
-                                    {{ \Carbon\Carbon::parse($inb->message_received)->format('d.m.Y H:i:s') }}
+                                    @if($inb->message_received==null)
+                                         {{ __("Message has not been recieved yet.") }}
+                                    @else
+                                          {{-- if there is no values it takes default value for some reason --}}
+                                          {{ \Carbon\Carbon::parse($inb->message_received)->format('d.m.Y H:i:s') }}
+                                    @endif
+
                                 </td>
                                 <td class="border px-3 py-2">
                                     <a href="{{ route('profile.inbox.showMessage',$inb) }}" class="text-blue-600">View message</a>
