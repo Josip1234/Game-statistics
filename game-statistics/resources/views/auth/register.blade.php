@@ -29,12 +29,7 @@
                 <x-input-error :messages="$errors->get('nickname')" class="mt-2" />
 
         </div>
-        <div>
 
-            <label for="profilePicture">Profile picture</label>
-            <input type="file" name="profilePicture" value="{{ old('profilePicture') }}" class="mt-1 block w-full" id="profilePicture">
-              <x-input-error :messages="$errors->get('profilePicture')" class="mt-2" />
-        </div>
 
 
         <!-- Password -->
